@@ -266,6 +266,13 @@ LLM Systems, AI Security, HPC, Serverless Computing, Federated Learning
         title="oldbuilding" /></a>
     </div>
 </div>
+<br />
+<div class="row justify-content-center">
+    <div class="col-sm col-lg-4 mt-3 mt-md-0">
+      <a href="https://zen.haow.us" target="_blank"><img class="img-fluid rounded" src="{{ '/assets/img/copenhagen-denmark.jpg' | relative_url }}" alt=""
+        title="copenhagen" /></a>
+    </div>
+</div>
   <!-- <div class="caption">
     Tower Dr., LSU Campus (shot by Dr. Hao Wang | Leica M240 | Summicron-M 1:2/35 ASPH)
   </div> -->
