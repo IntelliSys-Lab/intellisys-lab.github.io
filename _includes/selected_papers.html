@@ -1,4 +1,19 @@
-<div class="publications">
+<div class="publications selected-publications">
   <h2>Selected Publications</h2>
   {% bibliography -f papers -q @*[selected=true]* %}
 </div>
+
+<script>
+  // Newest first: by year, and within a year the most recently added entry
+  // first -- the same order as the publications page. jekyll-scholar lists
+  // entries in papers.bib order, and its sorting is global only.
+  document.querySelectorAll('.selected-publications .bibliography').forEach(function (list) {
+    var year = function (item) {
+      var row = item.querySelector('[data-year]');
+      return row ? parseInt(row.dataset.year, 10) || 0 : 0;
+    };
+    Array.from(list.children).reverse()
+      .sort(function (a, b) { return year(b) - year(a); })
+      .forEach(function (item) { list.appendChild(item); });
+  });
+</script>
