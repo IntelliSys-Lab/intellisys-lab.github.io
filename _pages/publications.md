@@ -3,7 +3,7 @@ layout: page
 permalink: /publications/
 title: Publications
 description: 
-years: [2026, 2025, 2024, 2023, 2022, 2021]
+years: [2027, 2026, 2025, 2024, 2023, 2022, 2021]
 # Listed together, newest first, under "<first year> and before".
 earlier_years: [2020, 2019, 2018, 2017, 2016, 2015, 2014]
 nav: true
@@ -46,7 +46,7 @@ nav: true
   <!-- The citation count comes from _data/scholar.yml, refreshed weekly by
        .github/workflows/scholar-citations.yml. If that file is ever missing the
        citation half of this line is simply omitted. -->
-  <div class="stat-total"><b style="color: var(--global-theme-color)">103</b> publications in total{% if site.data.scholar.citations %}
+  <div class="stat-total"><b style="color: var(--global-theme-color)">104</b> publications in total{% if site.data.scholar.citations %}
     &nbsp;&middot;&nbsp;
     <a href="https://scholar.google.com/citations?user=r-Ik__gAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar, updated {{ site.data.scholar.updated }}"><b style="color: var(--global-theme-color)">{{ site.data.scholar.citations_display }}</b> citations</a>{% endif %}
   </div>
@@ -55,7 +55,7 @@ nav: true
     <span class="venue"><b>6</b> SoCC</span>
     <span class="venue"><b>3</b> EuroSys</span>
     <span class="venue"><b>2</b> ASPLOS</span>
-    <span class="venue"><b>2</b> NSDI</span>
+    <span class="venue"><b>3</b> NSDI</span>
     <span class="venue"><b>1</b> ATC</span>
     <span class="venue"><b>1</b> SC</span>
     <span class="venue"><b>1</b> HPDC</span>
