@@ -21,6 +21,11 @@ $green-color-light:   #ddffdd !default;
 $green-color-bright:  #11D68B !default;
 $purple-color:        rgb(70, 29, 124) !default;
 $stevens-red:         rgb(163, 38, 56) !default;
+// Stevens red for dark mode, in two shades: a lighter one that stays readable
+// as text on the dark background, and a brighter one for filled badges and
+// hover highlights that keeps white lettering readable.
+$stevens-red-dark-text: #E87384 !default;
+$stevens-red-dark-fill: #DF3A51 !default;
 $bg-grey-color:  rgb(103, 103, 103);
 // $light-purple-color:  lighten($purple-color, 25%);
 $light-purple-color:  color.adjust($purple-color, $lightness: 25%);

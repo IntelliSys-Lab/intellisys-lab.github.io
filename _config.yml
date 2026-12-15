@@ -179,7 +179,7 @@ enable_panelbear_analytics: false
 enable_mansory:             false
 enable_math:                true
 enable_tooltips:            false
-enable_darkmode:            false
+enable_darkmode:            true
 enable_navbar_social:       false
 
 # -----------------------------------------------------------------------------

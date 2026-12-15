@@ -176,7 +176,7 @@
   overflow: hidden;
   color: var(--global-text-color);
   background-color: var(--global-bg-color);
-  border: 1px solid $grey-color-light;
+  border: 1px solid var(--global-divider-color);
   border-radius: 0.25rem;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 
@@ -208,7 +208,7 @@
   // Thumbnails are mostly diagrams drawn on white; keep the well white in
   // dark mode too so wide images letterbox cleanly instead of being cropped.
   background-color: #fff;
-  border-bottom: 1px solid $grey-color-light;
+  border-bottom: 1px solid var(--global-divider-color);
 
   img {
     width: 100%;
@@ -241,7 +241,7 @@
 
   .badge {
     color: #fff;
-    background-color: var(--global-theme-color);
+    background-color: var(--global-theme-fill-color);
     font-size: 0.68rem;
     padding: 0.25em 0.5em;
     border-radius: 0.2rem;
@@ -254,7 +254,7 @@
   align-items: center;
   gap: 8px;
   padding: 0.45rem 0.7rem;
-  border-top: 1px solid $grey-color-light;
+  border-top: 1px solid var(--global-divider-color);
 
   img {
     height: 22px;
@@ -266,14 +266,6 @@
   .project-gh {
     margin-left: auto;
     color: var(--global-text-color-light);
-  }
-}
-
-html[data-theme='dark'] {
-  .project-card,
-  .project-thumb,
-  .project-footer {
-    border-color: rgba(255, 255, 255, 0.18);
   }
 }
 
@@ -313,7 +305,7 @@ html:has(.page-nav) {
     transition: background-color 0.15s, color 0.15s;
 
     &:hover {
-      background-color: var(--global-hover-color, #f0f0f0);
+      background-color: var(--global-theme-fill-color);
       color: #fff;
       text-decoration: none;
     }
@@ -342,7 +334,7 @@ html:has(.page-nav) {
   &::after {
     content: '';
     flex: 1;
-    border-top: 1px solid $grey-color-light;
+    border-top: 1px solid var(--global-divider-color);
   }
 }
 
@@ -354,7 +346,7 @@ html:has(.page-nav) {
   font-size: 0.95rem;
   color: var(--global-text-color);
   background-color: var(--global-bg-color);
-  border: 1px solid $grey-color-light;
+  border: 1px solid var(--global-divider-color);
   border-radius: 2rem;
   cursor: pointer;
   transition: background-color 0.15s, color 0.15s, border-color 0.15s;
@@ -387,8 +379,8 @@ html:has(.page-nav) {
 
   &:hover {
     color: #fff;
-    background-color: var(--global-hover-color);
-    border-color: var(--global-hover-color);
+    background-color: var(--global-theme-fill-color);
+    border-color: var(--global-theme-fill-color);
 
     .alumni-more-count,
     .fa-chevron-down {
@@ -403,14 +395,6 @@ html:has(.page-nav) {
   &:focus-visible {
     outline: 2px solid var(--global-theme-color);
     outline-offset: 2px;
-  }
-}
-
-html[data-theme='dark'] .alumni-toggle {
-  &::before,
-  &::after,
-  .alumni-toggle-btn {
-    border-color: rgba(255, 255, 255, 0.18);
   }
 }
 
@@ -434,7 +418,7 @@ html[data-theme='dark'] .alumni-toggle {
   padding: 0;
   color: var(--global-theme-color);
   background-color: var(--global-bg-color);
-  border: 1px solid $grey-color-light;
+  border: 1px solid var(--global-divider-color);
   border-radius: 50%;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   cursor: pointer;
@@ -452,8 +436,8 @@ html[data-theme='dark'] .alumni-toggle {
 
   &:hover {
     color: #fff;
-    background-color: var(--global-hover-color);
-    border-color: var(--global-hover-color);
+    background-color: var(--global-theme-fill-color);
+    border-color: var(--global-theme-fill-color);
   }
 
   &:focus-visible {
@@ -467,13 +451,33 @@ html[data-theme='dark'] .alumni-toggle {
   }
 }
 
-html[data-theme='dark'] .back-to-top {
-  border-color: rgba(255, 255, 255, 0.18);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .back-to-top {
     transform: none;
     transition: none;
+  }
+}
+
+/******************************************************************************
+ * Dark mode
+ *
+ * Logos drawn in dark ink would vanish on the dark background. The lab mark is
+ * inverted; sponsor logos with black lettering are shown in white. NSF keeps its
+ * colours, since it sits on its own blue disc.
+ ******************************************************************************/
+
+html[data-theme='dark'] {
+  img[src*='isl-logo-dark'] {
+    filter: invert(1);
+  }
+
+  .sponsor-nih,
+  .sponsor-aws,
+  .sponsor-nvidia,
+  .sponsor-amd,
+  .project-footer img[alt='AIM-AHEAD'],
+  .project-footer img[alt='AMD'],
+  .project-footer img[alt='NVIDIA'] {
+    filter: brightness(0) invert(1);
   }
 }

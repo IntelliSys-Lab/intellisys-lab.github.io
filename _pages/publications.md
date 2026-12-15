@@ -28,7 +28,7 @@ nav: true
   .pub-search input {
     width: 100%; height: 2.4rem; padding: 0 0.8rem 0 2.3rem;
     color: var(--global-text-color); background-color: var(--global-bg-color);
-    border: 1px solid #e5e5e5; border-radius: 0.25rem; outline: none;
+    border: 1px solid var(--global-divider-color); border-radius: 0.25rem; outline: none;
     transition: border-color 0.15s, box-shadow 0.15s;
   }
   .pub-search input:focus { border-color: var(--global-theme-color); box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--global-theme-color) 15%, transparent); }
