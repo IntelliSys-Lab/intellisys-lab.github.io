@@ -2,8 +2,7 @@ $(document).ready(function() {
     const mode_toggle = document.getElementById("light-toggle");
 
     mode_toggle.addEventListener("click", function() {
-        const temp = localStorage.getItem("theme");
-        toggleTheme(temp);
+        toggleTheme(document.documentElement.getAttribute("data-theme"));
     });
 
     let toggleTheme = (theme) => {

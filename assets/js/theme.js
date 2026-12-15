@@ -1,17 +1,13 @@
 // Has to be in the head tag, otherwise a flicker effect will occur.
+// Uses the visitor's saved choice ("light" or "dark") if they have toggled the
+// theme; otherwise follows the operating-system setting. Nothing is saved until
+// the visitor toggles (see dark_mode.js), so the system setting keeps applying.
 let initTheme = (theme) => {
-  if (theme == null) {
+  if (theme !== 'light' && theme !== 'dark') {
     const userPref = window.matchMedia;
-    if (userPref && userPref('(prefers-color-scheme: dark)').matches) {
-        theme = 'dark';
-    }
+    theme = userPref && userPref('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
-
-  if (theme)  {
-    document.documentElement.setAttribute('data-theme', theme)
-  }
-
-  localStorage.setItem("theme", theme);
+  document.documentElement.setAttribute('data-theme', theme);
 }
 
 initTheme(localStorage.getItem("theme"));

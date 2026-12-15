@@ -12,10 +12,12 @@
   --global-text-color-light: #7F7F7F;
   --global-theme-color: rgb(163, 38, 56);
   --global-hover-color: rgb(163, 38, 56);
+  --global-theme-fill-color: rgb(163, 38, 56);
   --global-footer-bg-color: rgb(63.25, 63.25, 63.25);
   --global-footer-text-color: #e5e5e5;
   --global-footer-link-color: #ffffff;
   --global-distill-app-color: #7F7F7F;
+  --global-divider-color: #e5e5e5;
 }
 :root .fa-sun {
   display: none;
@@ -31,12 +33,14 @@ html[data-theme=dark] {
   --global-code-bg-color: #2c3237;
   --global-text-color: #e5e5e5;
   --global-text-color-light: #e5e5e5;
-  --global-theme-color: #2698BA;
-  --global-hover-color: #2698BA;
+  --global-theme-color: #E87384;
+  --global-hover-color: #E87384;
+  --global-theme-fill-color: #DF3A51;
   --global-footer-bg-color: #e5e5e5;
   --global-footer-text-color: rgb(63.25, 63.25, 63.25);
   --global-footer-link-color: #000000;
   --global-distill-app-color: #e5e5e5;
+  --global-divider-color: rgba(255, 255, 255, 0.18);
 }
 html[data-theme=dark] .fa-sun {
   padding-left: 10px;
@@ -241,7 +245,7 @@ body.sticky-bottom-footer {
   overflow: hidden;
   color: var(--global-text-color);
   background-color: var(--global-bg-color);
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--global-divider-color);
   border-radius: 0.25rem;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -266,7 +270,7 @@ body.sticky-bottom-footer {
 .project-thumb {
   aspect-ratio: 1/1;
   background-color: #fff;
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid var(--global-divider-color);
 }
 .project-thumb img {
   width: 100%;
@@ -297,7 +301,7 @@ body.sticky-bottom-footer {
 }
 .project-venues .badge {
   color: #fff;
-  background-color: var(--global-theme-color);
+  background-color: var(--global-theme-fill-color);
   font-size: 0.68rem;
   padding: 0.25em 0.5em;
   border-radius: 0.2rem;
@@ -309,7 +313,7 @@ body.sticky-bottom-footer {
   align-items: center;
   gap: 8px;
   padding: 0.45rem 0.7rem;
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid var(--global-divider-color);
 }
 .project-footer img {
   height: 22px;
@@ -320,12 +324,6 @@ body.sticky-bottom-footer {
 .project-footer .project-gh {
   margin-left: auto;
   color: var(--global-text-color-light);
-}
-
-html[data-theme=dark] .project-card,
-html[data-theme=dark] .project-thumb,
-html[data-theme=dark] .project-footer {
-  border-color: rgba(255, 255, 255, 0.18);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -361,7 +359,7 @@ html:has(.page-nav) {
   transition: background-color 0.15s, color 0.15s;
 }
 .page-nav .page-nav-link:hover {
-  background-color: var(--global-hover-color, #f0f0f0);
+  background-color: var(--global-theme-fill-color);
   color: #fff;
   text-decoration: none;
 }
@@ -385,7 +383,7 @@ html:has(.page-nav) {
 .alumni-toggle::before, .alumni-toggle::after {
   content: "";
   flex: 1;
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid var(--global-divider-color);
 }
 
 .alumni-toggle-btn {
@@ -396,7 +394,7 @@ html:has(.page-nav) {
   font-size: 0.95rem;
   color: var(--global-text-color);
   background-color: var(--global-bg-color);
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--global-divider-color);
   border-radius: 2rem;
   cursor: pointer;
   transition: background-color 0.15s, color 0.15s, border-color 0.15s;
@@ -426,8 +424,8 @@ html:has(.page-nav) {
 }
 .alumni-toggle-btn:hover {
   color: #fff;
-  background-color: var(--global-hover-color);
-  border-color: var(--global-hover-color);
+  background-color: var(--global-theme-fill-color);
+  border-color: var(--global-theme-fill-color);
 }
 .alumni-toggle-btn:hover .alumni-more-count,
 .alumni-toggle-btn:hover .fa-chevron-down {
@@ -439,11 +437,6 @@ html:has(.page-nav) {
 .alumni-toggle-btn:focus-visible {
   outline: 2px solid var(--global-theme-color);
   outline-offset: 2px;
-}
-
-html[data-theme=dark] .alumni-toggle::before, html[data-theme=dark] .alumni-toggle::after,
-html[data-theme=dark] .alumni-toggle .alumni-toggle-btn {
-  border-color: rgba(255, 255, 255, 0.18);
 }
 
 /******************************************************************************
@@ -465,7 +458,7 @@ html[data-theme=dark] .alumni-toggle .alumni-toggle-btn {
   padding: 0;
   color: var(--global-theme-color);
   background-color: var(--global-bg-color);
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--global-divider-color);
   border-radius: 50%;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   cursor: pointer;
@@ -481,8 +474,8 @@ html[data-theme=dark] .alumni-toggle .alumni-toggle-btn {
 }
 .back-to-top:hover {
   color: #fff;
-  background-color: var(--global-hover-color);
-  border-color: var(--global-hover-color);
+  background-color: var(--global-theme-fill-color);
+  border-color: var(--global-theme-fill-color);
 }
 .back-to-top:focus-visible {
   outline: 2px solid var(--global-theme-color);
@@ -495,16 +488,32 @@ html[data-theme=dark] .alumni-toggle .alumni-toggle-btn {
   }
 }
 
-html[data-theme=dark] .back-to-top {
-  border-color: rgba(255, 255, 255, 0.18);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .back-to-top {
     transform: none;
     transition: none;
   }
 }
+/******************************************************************************
+ * Dark mode
+ *
+ * Logos drawn in dark ink would vanish on the dark background. The lab mark is
+ * inverted; sponsor logos with black lettering are shown in white. NSF keeps its
+ * colours, since it sits on its own blue disc.
+ ******************************************************************************/
+html[data-theme=dark] img[src*=isl-logo-dark] {
+  filter: invert(1);
+}
+html[data-theme=dark] .sponsor-nih,
+html[data-theme=dark] .sponsor-aws,
+html[data-theme=dark] .sponsor-nvidia,
+html[data-theme=dark] .sponsor-amd,
+html[data-theme=dark] .project-footer img[alt=AIM-AHEAD],
+html[data-theme=dark] .project-footer img[alt=AMD],
+html[data-theme=dark] .project-footer img[alt=NVIDIA] {
+  filter: brightness(0) invert(1);
+}
+
 /*******************************************************************************
  * Styles for the base elements of the theme.
  ******************************************************************************/
@@ -737,10 +746,10 @@ footer.sticky-bottom {
   color: #000000;
 }
 .pagination .page-item.active .page-link {
-  background-color: var(--global-theme-color);
+  background-color: var(--global-theme-fill-color);
 }
 .pagination .page-item.active .page-link:hover {
-  background-color: var(--global-theme-color);
+  background-color: var(--global-theme-fill-color);
 }
 
 .distill a:hover {
@@ -786,7 +795,7 @@ footer.sticky-bottom {
 }
 .publications ol.bibliography li .abbr abbr {
   display: inline-block;
-  background-color: var(--global-theme-color);
+  background-color: var(--global-theme-fill-color);
   padding-left: 1rem;
   padding-right: 1rem;
 }

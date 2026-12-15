@@ -54,6 +54,10 @@
 
 <!-- Theming-->
 
+  <script src="/assets/js/theme.js"></script>
+  <!-- Load DarkMode JS -->
+<script src="/assets/js/dark_mode.js"></script>
+
 
 
 
@@ -241,6 +245,13 @@
           
            -->
           
+            <div class = "toggle-container">
+              <a id = "light-toggle">
+                  <i class="fas fa-moon"></i>
+                  <i class="fas fa-sun"></i>
+              </a>
+            </div>
+          
         </ul>
       </div>
     </div>
@@ -279,7 +290,7 @@
   .pub-search input {
     width: 100%; height: 2.4rem; padding: 0 0.8rem 0 2.3rem;
     color: var(--global-text-color); background-color: var(--global-bg-color);
-    border: 1px solid #e5e5e5; border-radius: 0.25rem; outline: none;
+    border: 1px solid var(--global-divider-color); border-radius: 0.25rem; outline: none;
     transition: border-color 0.15s, box-shadow 0.15s;
   }
   .pub-search input:focus { border-color: var(--global-theme-color); box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--global-theme-color) 15%, transparent); }
@@ -18311,7 +18322,7 @@
     
 <footer class="sticky-bottom mt-5">
   <div class="container">
-    Last updated: December 11, 2026   &copy; Copyright 2026 IntelliSys  Lab.
+    Last updated: December 14, 2026   &copy; Copyright 2026 IntelliSys  Lab.
     Powered by <a href="http://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 
     
