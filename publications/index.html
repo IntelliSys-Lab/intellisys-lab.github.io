@@ -305,12 +305,13 @@
 </style>
 
 <div class="pub-stats">
-  <!-- The citation count comes from _data/scholar.yml, refreshed weekly by
-       .github/workflows/scholar-citations.yml. If that file is ever missing the
-       citation half of this line is simply omitted. -->
+  <!-- The citation count is baked in from _data/scholar.json at build time,
+       then refreshed in the browser from the daily scrape -- see the
+       "Live citation count" script at the bottom of this page. If that file is
+       ever missing the citation half of this line is simply omitted. -->
   <div class="stat-total"><b style="color: var(--global-theme-color)">104</b> publications in total
     &nbsp;&middot;&nbsp;
-    <a href="https://scholar.google.com/citations?user=r-Ik__gAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar, updated 2026-12-09"><b style="color: var(--global-theme-color)">5,855</b> citations</a>
+    <a id="scholar-citations" data-updated="2026-12-16T22:34:03Z" href="https://scholar.google.com/citations?user=r-Ik__gAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar, updated Dec 16, 2026"><b style="color: var(--global-theme-color)">5,895</b> citations</a>
   </div>
   <div class="stat-line">
     <span class="cat">Systems &amp; Cloud</span>
@@ -18180,6 +18181,35 @@
 </script>
 
 <script>
+  // Live citation count. Google Scholar cannot be read from the browser (no
+  // API, no CORS headers), so .github/workflows/scholar-citations.yml scrapes
+  // it daily and publishes scholar.json on the "scholar-data" branch, which
+  // raw.githubusercontent.com serves with CORS. The count in the HTML is the
+  // one baked in at build time; it is replaced only by a newer, valid count,
+  // and any failure leaves it as it is.
+  (function () {
+    var link = document.getElementById('scholar-citations');
+    if (!link || !window.fetch) return;
+    var url = 'https://raw.githubusercontent.com/IntelliSys-Lab/intellisys-lab.github.io/scholar-data/scholar.json';
+
+    fetch(url)
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (data) {
+        if (!data || !Number.isInteger(data.citations) || data.citations <= 0) return;
+        // ISO-8601 UTC timestamps compare correctly as strings.
+        if (typeof data.updated !== 'string' || data.updated <= (link.dataset.updated || '')) return;
+        link.querySelector('b').textContent = data.citations.toLocaleString('en-US');
+        link.dataset.updated = data.updated;
+        var date = new Date(data.updated);
+        if (!isNaN(date)) {
+          link.title = 'Google Scholar, updated ' + date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+        }
+      })
+      .catch(function () {});
+  })();
+</script>
+
+<script>
   // Keyword search. Every word typed must appear somewhere in an entry's
   // venue badge, title, authors, venue name, year, or abstract; case and
   // accents are ignored. The query is mirrored in the URL (?q=...) so a
@@ -18322,7 +18352,7 @@
     
 <footer class="sticky-bottom mt-5">
   <div class="container">
-    Last updated: December 14, 2026   &copy; Copyright 2026 IntelliSys  Lab.
+    Last updated: December 16, 2026   &copy; Copyright 2026 IntelliSys  Lab.
     Powered by <a href="http://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 
     
