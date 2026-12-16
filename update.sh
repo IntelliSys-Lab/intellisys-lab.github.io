@@ -29,6 +29,11 @@ fi
 # is left on another branch, the generated site lands on the wrong branch.
 git -C "$BUILD_DIR" checkout "$DEPLOY_BRANCH"
 
+# Bake the current Google Scholar citation count into the build. The page also
+# fetches the daily-scraped count when it loads; this keeps the fallback fresh.
+# A blocked scrape keeps the previous numbers and does not stop the deploy.
+python3 bin/fetch_scholar.py || echo "Warning: Scholar refresh failed; deploying the previous citation count."
+
 bundle exec jekyll build --destination "$BUILD_DIR"
 
 # Tell GitHub Pages the output is already built and needs no Jekyll pass.

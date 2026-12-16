@@ -43,12 +43,13 @@ nav: true
 </style>
 
 <div class="pub-stats">
-  <!-- The citation count comes from _data/scholar.yml, refreshed weekly by
-       .github/workflows/scholar-citations.yml. If that file is ever missing the
-       citation half of this line is simply omitted. -->
+  <!-- The citation count is baked in from _data/scholar.json at build time,
+       then refreshed in the browser from the daily scrape -- see the
+       "Live citation count" script at the bottom of this page. If that file is
+       ever missing the citation half of this line is simply omitted. -->
   <div class="stat-total"><b style="color: var(--global-theme-color)">104</b> publications in total{% if site.data.scholar.citations %}
     &nbsp;&middot;&nbsp;
-    <a href="https://scholar.google.com/citations?user=r-Ik__gAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar, updated {{ site.data.scholar.updated }}"><b style="color: var(--global-theme-color)">{{ site.data.scholar.citations_display }}</b> citations</a>{% endif %}
+    <a id="scholar-citations" data-updated="{{ site.data.scholar.updated }}" href="https://scholar.google.com/citations?user=r-Ik__gAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar, updated {{ site.data.scholar.updated | date: '%b %-d, %Y' }}"><b style="color: var(--global-theme-color)">{{ site.data.scholar.citations_display }}</b> citations</a>{% endif %}
   </div>
   <div class="stat-line">
     <span class="cat">Systems &amp; Cloud</span>
@@ -132,6 +133,35 @@ nav: true
     var items = Array.from(list.children);
     items.reverse().forEach(function(item) { list.appendChild(item); });
   });
+</script>
+
+<script>
+  // Live citation count. Google Scholar cannot be read from the browser (no
+  // API, no CORS headers), so .github/workflows/scholar-citations.yml scrapes
+  // it daily and publishes scholar.json on the "scholar-data" branch, which
+  // raw.githubusercontent.com serves with CORS. The count in the HTML is the
+  // one baked in at build time; it is replaced only by a newer, valid count,
+  // and any failure leaves it as it is.
+  (function () {
+    var link = document.getElementById('scholar-citations');
+    if (!link || !window.fetch) return;
+    var url = 'https://raw.githubusercontent.com/IntelliSys-Lab/intellisys-lab.github.io/scholar-data/scholar.json';
+
+    fetch(url)
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (data) {
+        if (!data || !Number.isInteger(data.citations) || data.citations <= 0) return;
+        // ISO-8601 UTC timestamps compare correctly as strings.
+        if (typeof data.updated !== 'string' || data.updated <= (link.dataset.updated || '')) return;
+        link.querySelector('b').textContent = data.citations.toLocaleString('en-US');
+        link.dataset.updated = data.updated;
+        var date = new Date(data.updated);
+        if (!isNaN(date)) {
+          link.title = 'Google Scholar, updated ' + date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+        }
+      })
+      .catch(function () {});
+  })();
 </script>
 
 <script>

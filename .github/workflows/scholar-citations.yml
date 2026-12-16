@@ -1,16 +1,31 @@
 name: Update Google Scholar Citations
 
-# Refreshes _data/scholar.yml weekly so the citation count on the publications
-# page does not go stale. Scholar rate-limits datacenter IPs and sometimes
-# answers with a CAPTCHA, so a failed scrape is expected occasionally and is
-# treated as a no-op rather than a build failure.
+# Scrapes the lab's Google Scholar profile daily and publishes the numbers as
+# scholar.json on the "scholar-data" branch. The publications page fetches that
+# file from raw.githubusercontent.com when it loads, so the citation count
+# stays current without a redeploy.
+#
+# The data goes to its own branch, force-pushed as a single commit, rather than
+# to "source": a bot commit on "source" would make the next update.sh push fail
+# until the local branch was pulled.
+#
+# GitHub only runs scheduled workflows that are on the repository's DEFAULT
+# branch, so this file must be on it for the daily run to happen.
+#
+# Scholar rate-limits datacenter IPs and sometimes answers with a CAPTCHA, so a
+# failed scrape is expected occasionally. It is reported as a warning and the
+# previous scholar.json stays in place.
 on:
   schedule:
-    - cron: "0 6 * * 1" # Mondays, 06:00 UTC
+    - cron: "17 6 * * *" # daily, 06:17 UTC
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: scholar-data
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -19,33 +34,27 @@ jobs:
       - name: Checkout source branch
         uses: actions/checkout@v5
         with:
-          # Scheduled runs default to the repository's default branch, which
-          # holds the generated site. The Jekyll source lives on "source".
           ref: source
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
 
       - name: Fetch citation metrics
         id: fetch
         continue-on-error: true
         run: python3 bin/fetch_scholar.py
 
-      - name: Commit refreshed count
+      - name: Publish to the scholar-data branch
         if: steps.fetch.outcome == 'success'
         run: |
-          if git diff --quiet -- _data/scholar.yml; then
-            echo "Citation count unchanged; nothing to commit."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add _data/scholar.yml
-          git commit -m "chore: update Google Scholar citation count [ci skip]"
-          git push origin source
+          cp _data/scholar.json "$RUNNER_TEMP/scholar.json"
+          git checkout --quiet --orphan scholar-data
+          git rm -r --cached --quiet .
+          cp "$RUNNER_TEMP/scholar.json" scholar.json
+          git add scholar.json
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet -m "Google Scholar metrics as of $(date -u +%F)"
+          git push --force --quiet origin scholar-data
+          cat scholar.json
 
       - name: Report a blocked scrape
         if: steps.fetch.outcome != 'success'
-        run: echo "::warning::Scholar scrape failed (likely a CAPTCHA); keeping the previous count."
+        run: echo "::warning::Scholar scrape failed (likely a CAPTCHA); keeping the previous scholar.json."
