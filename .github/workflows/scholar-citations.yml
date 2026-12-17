@@ -12,9 +12,12 @@ name: Update Google Scholar Citations
 # GitHub only runs scheduled workflows that are on the repository's DEFAULT
 # branch, so this file must be on it for the daily run to happen.
 #
-# Scholar rate-limits datacenter IPs and sometimes answers with a CAPTCHA, so a
-# failed scrape is expected occasionally. It is reported as a warning and the
-# previous scholar.json stays in place.
+# Scholar answers GitHub's runners with HTTP 403, so the numbers come from
+# SerpAPI's Google Scholar Author API, using the SERPAPI_KEY repository secret
+# (free plan: 250 searches a month; this uses about 31). Without the secret,
+# bin/fetch_scholar.py falls back to scraping Scholar directly, which usually
+# fails here. A failed run is reported as a warning and the previous
+# scholar.json stays in place.
 on:
   schedule:
     - cron: "17 6 * * *" # daily, 06:17 UTC
@@ -39,7 +42,13 @@ jobs:
       - name: Fetch citation metrics
         id: fetch
         continue-on-error: true
-        run: python3 bin/fetch_scholar.py
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: |
+          if [ -z "$SERPAPI_KEY" ]; then
+            echo "::warning::The SERPAPI_KEY secret is not set; trying to scrape Scholar directly."
+          fi
+          python3 bin/fetch_scholar.py
 
       - name: Publish to the scholar-data branch
         if: steps.fetch.outcome == 'success'
@@ -55,6 +64,6 @@ jobs:
           git push --force --quiet origin scholar-data
           cat scholar.json
 
-      - name: Report a blocked scrape
+      - name: Report a failed fetch
         if: steps.fetch.outcome != 'success'
-        run: echo "::warning::Scholar scrape failed (likely a CAPTCHA); keeping the previous scholar.json."
+        run: echo "::warning::Could not fetch citation metrics (see the fetch step); keeping the previous scholar.json."
