@@ -47,7 +47,7 @@ nav: true
        then refreshed in the browser from the daily scrape -- see the
        "Live citation count" script at the bottom of this page. If that file is
        ever missing the citation half of this line is simply omitted. -->
-  <div class="stat-total"><b style="color: var(--global-theme-color)">104</b> publications in total{% if site.data.scholar.citations %}
+  <div class="stat-total"><b style="color: var(--global-theme-color)">106</b> publications in total{% if site.data.scholar.citations %}
     &nbsp;&middot;&nbsp;
     <a id="scholar-citations" data-updated="{{ site.data.scholar.updated }}" href="https://scholar.google.com/citations?user=r-Ik__gAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar, updated {{ site.data.scholar.updated | date: '%b %-d, %Y' }}"><b style="color: var(--global-theme-color)">{{ site.data.scholar.citations_display }}</b> citations</a>{% endif %}
   </div>
@@ -66,9 +66,9 @@ nav: true
     <span class="cat">AI &amp; Machine Learning</span>
     <span class="venue"><b>8</b> AAAI</span>
     <span class="venue"><b>4</b> KDD</span>
+    <span class="venue"><b>4</b> ICLR</span>
     <span class="venue"><b>3</b> ICML</span>
     <span class="venue"><b>3</b> NeurIPS</span>
-    <span class="venue"><b>2</b> ICLR</span>
     <span class="venue"><b>1</b> IJCAI</span>
   </div>
   <div class="stat-line">
