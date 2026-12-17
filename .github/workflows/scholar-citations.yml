@@ -52,17 +52,16 @@ jobs:
 
       - name: Publish to the scholar-data branch
         if: steps.fetch.outcome == 'success'
+        # Builds a parentless one-file commit straight from the object store,
+        # leaving the checkout (and its modified _data/scholar.json) alone.
         run: |
-          cp _data/scholar.json "$RUNNER_TEMP/scholar.json"
-          git checkout --quiet --orphan scholar-data
-          git rm -r --cached --quiet .
-          cp "$RUNNER_TEMP/scholar.json" scholar.json
-          git add scholar.json
-          git -c user.name="github-actions[bot]" \
-              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit --quiet -m "Google Scholar metrics as of $(date -u +%F)"
-          git push --force --quiet origin scholar-data
-          cat scholar.json
+          blob=$(git hash-object -w _data/scholar.json)
+          tree=$(printf '100644 blob %s\tscholar.json\n' "$blob" | git mktree)
+          commit=$(git -c user.name="github-actions[bot]" \
+                       -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                       commit-tree "$tree" -m "Google Scholar metrics as of $(date -u +%F)")
+          git push --force --quiet origin "$commit:refs/heads/scholar-data"
+          cat _data/scholar.json
 
       - name: Report a failed fetch
         if: steps.fetch.outcome != 'success'
