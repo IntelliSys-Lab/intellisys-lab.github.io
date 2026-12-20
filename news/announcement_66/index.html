@@ -43,7 +43,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/isl-favicons/apple-icon-180x180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/isl-favicons/android-icon-192x192.png">
 
-<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/main.css?v=1797735495">
 
 <link rel="canonical" href="/news/announcement_66/">
 
@@ -53,10 +53,13 @@
 
 
 <!-- Theming-->
+<!-- The ?v= build timestamp on the site's own CSS and JS gives each deploy
+     new URLs: Cloudflare caches these files at its edge and in browsers for
+     hours, so without it a deploy's script and style changes show up late. -->
 
-  <script src="/assets/js/theme.js"></script>
+  <script src="/assets/js/theme.js?v=1797735495"></script>
   <!-- Load DarkMode JS -->
-<script src="/assets/js/dark_mode.js"></script>
+<script src="/assets/js/dark_mode.js?v=1797735495"></script>
 
 
 
@@ -331,7 +334,7 @@
 
 
 <!-- Load Common JS -->
-<script src="/assets/js/common.js"></script>
+<script src="/assets/js/common.js?v=1797735495"></script>
 
 <!-- Dynamic positioning and scroll-padding for sticky page nav -->
 <script>
