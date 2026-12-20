@@ -45,7 +45,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="{{ site.icon }}/apple-icon-180x180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="{{ site.icon }}/android-icon-192x192.png">
 {% endif %}
-<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <link rel="canonical" href="{{ page.url | replace:'index.html','' | relative_url }}">
 
@@ -53,10 +53,13 @@
 {% include scripts/jquery.html %}
 
 <!-- Theming-->
+<!-- The ?v= build timestamp on the site's own CSS and JS gives each deploy
+     new URLs: Cloudflare caches these files at its edge and in browsers for
+     hours, so without it a deploy's script and style changes show up late. -->
 {% if site.enable_darkmode %}
-  <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/theme.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <!-- Load DarkMode JS -->
-<script src="{{ '/assets/js/dark_mode.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/dark_mode.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% endif %}
 
 {% if site.enable_google_analytics %}

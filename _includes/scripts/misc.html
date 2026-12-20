@@ -7,7 +7,7 @@ $(function () {$('[data-toggle="tooltip"]').tooltip()})
 
 
 <!-- Load Common JS -->
-<script src="{{ '/assets/js/common.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/common.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
 <!-- Dynamic positioning and scroll-padding for sticky page nav -->
 <script>
