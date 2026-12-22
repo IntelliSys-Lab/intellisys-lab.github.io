@@ -1,6 +1,6 @@
 ---
 layout: page
-title: "Federated VLN [ECCV'26]"
+title: "Federated VLN [ECCV'26][ICLR'27]"
 category: fl
 description:
 img: /assets/img/fednasp-thumbnail.png
